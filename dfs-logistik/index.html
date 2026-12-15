@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFS Jaringan Distribusi: Iteratif vs Rekursif</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>DFS pada Jaringan Distribusi: Iteratif vs Rekursif</h1>
+  <p class="s">Menelusuri seluruh titik pengiriman yang dapat dijangkau dari satu hub. Kompleksitas teoretis O(V + E).</p>
+
+  <section class="card">
+    <h2>Pengaturan</h2>
+    <label>Algoritma</label>
+    <div class="rad">
+      <label><input type="radio" name="alg" value="both" checked>Keduanya</label>
+      <label><input type="radio" name="alg" value="iter">Iteratif</label>
+      <label><input type="radio" name="alg" value="rec">Rekursif</label>
+    </div>
+    <label for="sz">Ukuran input (jumlah titik pengiriman V, pisahkan koma)</label>
+    <input type="text" id="sz" value="1,10,100,500,1000,2000,5000,10000">
+    <label for="csv">Opsional: CSV Amazon Delivery Dataset (Drop_Latitude, Drop_Longitude)</label>
+    <input type="file" id="csv" accept=".csv">
+    <button id="go">Jalankan</button>
+    <div id="note">Tanpa CSV, koordinat dibangkitkan acak (seed tetap).</div>
+  </section>
+
+  <section class="card sc">
+    <h2>Tabel running time</h2>
+    <table id="tb">
+      <thead><tr><th>V (input)</th><th>E</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th><th>Dikunjungi</th><th>Iter ms/(V+E) ×10⁶</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Grafik running time</h2>
+    <div id="ch"></div>
+    <div class="lg"><span><i style="background:var(--a)"></i>Iteratif</span><span><i style="background:var(--b)"></i>Rekursif</span></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
